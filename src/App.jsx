@@ -119,13 +119,22 @@ export default function App() {
         <h2>Ideas into <span>reality.</span></h2>
         <div className="project-grid">
           <article className="project-card">
-            <span>01 / AI PRODUCT</span>
+            <div className="project-card-brand">
+              <img src="/images/panivedhika.png" alt="" />
+              <span>01 / STARTUP INITIATIVE</span>
+            </div>
+            <h3>Panivedhika</h3>
+            <p>An early-stage agriculture platform initiative connecting farmers, workers, services and opportunities.</p>
+            <a href="/startup-panivedhika.html">Explore Startup <ArrowUpRight size={16} /></a>
+          </article>
+          <article className="project-card">
+            <span>02 / AI PRODUCT</span>
             <h3>Questopia</h3>
             <p>An interactive digital experience built to explore and learn through engaging questions and challenges.</p>
             <a href="https://questopia-code.lovable.app/" target="_blank" rel="noreferrer">Visit Project <ArrowUpRight size={16} /></a>
           </article>
           <article className="project-card">
-            <span>02 / AI PRODUCT</span>
+            <span>03 / AI PRODUCT</span>
             <h3>Lumen Brain AI</h3>
             <p>An AI-powered experience designed to support ideas, exploration and intelligent interactions.</p>
             <a href="https://lumen-brain-ai-38.lovable.app/" target="_blank" rel="noreferrer">Visit Project <ArrowUpRight size={16} /></a>
