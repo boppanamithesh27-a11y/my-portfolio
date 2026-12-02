@@ -3,31 +3,387 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f7f6" />
-    <title>Panivedhika | Startup</title>
+    <meta name="theme-color" content="#10251d" />
+    <meta name="description" content="Panivedhika is an early-stage, Telugu-first agriculture platform initiative connecting farmers, workers, services and rural communities." />
+    <title>Panivedhika | Agriculture for Everyone</title>
     <style>
-      * { box-sizing: border-box; }
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 32px;
-        background: #f5f7f6;
-        font-family: system-ui, sans-serif;
+      :root {
+        color-scheme: dark;
+        --ink: #edf5ef;
+        --muted: #a9b9ae;
+        --green: #9de2a9;
+        --mint: #d8f0da;
+        --surface: #172a22;
+        --line: rgba(224, 242, 228, .13);
+        --page: #102019;
       }
-      main { width: min(100%, 900px); }
-      img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 12px;
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        border-bottom: 1px solid var(--line);
+        background: rgba(16, 32, 25, .92);
+        backdrop-filter: blur(14px);
+      }
+      .nav {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+      .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: white; }
+      .brand strong { display: block; font-size: 15px; letter-spacing: .04em; }
+      .brand small { display: block; color: var(--muted); font-size: 11px; }
+      .nav-links { display: flex; align-items: center; gap: 24px; }
+      .nav-links a { color: var(--muted); font-size: 13px; text-decoration: none; }
+      .nav-links a:hover, .back-link:hover { color: var(--green); }
+      .back-link { color: var(--green); font-size: 13px; text-decoration: none; white-space: nowrap; }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+        align-items: center;
+        gap: 56px;
+        padding: 92px 0 76px;
+      }
+      .eyebrow, .section-kicker {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      h1 { max-width: 700px; margin: 18px 0; font-size: clamp(42px, 7vw, 78px); line-height: 1.02; letter-spacing: -.055em; }
+      h1 span, .accent { color: var(--green); }
+      .hero-copy > p { max-width: 650px; color: var(--muted); font-size: 17px; }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 16px;
+        padding: 8px 12px;
+        border: 1px solid rgba(157, 226, 169, .24);
+        border-radius: 999px;
+        background: rgba(157, 226, 169, .07);
+        color: var(--mint);
+        font-size: 12px;
+      }
+      .status::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green); content: ""; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 17px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .button.primary { border-color: var(--green); background: var(--green); color: #102019; }
+      .button:hover { border-color: var(--green); }
+      .hero-mark {
+        display: grid;
+        min-height: 330px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: radial-gradient(ellipse at center, rgba(157, 226, 169, .12), transparent 68%), #14251d;
+      }
+      .hero-mark img { width: min(78%, 300px); border-radius: 50%; }
+      .notice {
+        margin-bottom: 14px;
+        padding: 17px 20px;
+        border-left: 3px solid var(--green);
+        background: rgba(157, 226, 169, .07);
+        color: var(--mint);
+        font-size: 13px;
+      }
+      .section { padding: 82px 0; border-top: 1px solid var(--line); }
+      .section h2 { margin: 10px 0 16px; font-size: clamp(30px, 4vw, 48px); line-height: 1.12; letter-spacing: -.035em; }
+      .section-intro { max-width: 760px; color: var(--muted); }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 32px; }
+      .card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgba(216, 240, 218, .055), rgba(216, 240, 218, .015));
+      }
+      .card h3 { margin: 0 0 9px; color: var(--mint); font-size: 16px; }
+      .card p, .card li { margin: 0; color: var(--muted); font-size: 13px; }
+      .card ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
+      .module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+      .module { display: flex; gap: 15px; padding: 20px; border: 1px solid var(--line); border-radius: 9px; }
+      .module-number { flex: 0 0 34px; color: var(--green); font-size: 12px; font-weight: 750; }
+      .module h3 { margin: 0 0 5px; font-size: 15px; }
+      .module p { margin: 0; color: var(--muted); font-size: 13px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+      .chip { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); font-size: 12px; }
+      .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+      .team-card { padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+      .team-card strong { display: block; font-size: 17px; }
+      .team-card span { color: var(--green); font-size: 12px; }
+      .team-card p { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+      .flow-card { margin-top: 24px; }
+      .impact-block { margin-top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: rgba(157, 226, 169, .045); }
+      .impact-block h3 { margin: 0 0 12px; color: var(--mint); font-size: 17px; }
+      .impact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+      .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+      figure { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      figure img { width: 100%; height: auto; max-height: 490px; object-fit: contain; background: #0c1711; }
+      figcaption { display: grid; gap: 5px; padding: 15px 17px 17px; }
+      figcaption strong { color: var(--mint); font-size: 14px; }
+      figcaption span { color: var(--muted); font-size: 12px; }
+      .roadmap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+      .phase { padding: 17px; border-top: 2px solid rgba(157, 226, 169, .5); background: rgba(216, 240, 218, .035); }
+      .phase strong { display: block; margin-bottom: 7px; color: var(--green); font-size: 12px; }
+      .phase p { margin: 0; color: var(--muted); font-size: 12px; }
+      footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+      footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+      @media (max-width: 760px) {
+        .nav { min-height: 68px; }
+        .nav-links { display: none; }
+        .hero { grid-template-columns: 1fr; gap: 28px; padding: 64px 0 50px; }
+        .hero-mark { min-height: 250px; }
+        .two-col, .cards, .module-grid, .team-grid, .gallery { grid-template-columns: 1fr; }
+        .impact-list { grid-template-columns: 1fr; }
+        .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .section { padding: 62px 0; }
+      }
+      @media (max-width: 430px) {
+        .wrap { width: min(100% - 30px, 1120px); }
+        .brand small { display: none; }
+        .back-link { font-size: 11px; }
+        .roadmap { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
-    <main>
-      <img src="/images/panivedhika.png" alt="Panivedhika startup image" />
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#top">
+          <img src="images/panivedhika.png" alt="" />
+          <span><strong>Panivedhika</strong><small>Agriculture for Everyone</small></span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#platform">Platform</a>
+          <a href="#journey">Journey</a>
+          <a href="#team">Team</a>
+        </div>
+        <a class="back-link" href="/">Back to portfolio</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="wrap">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <span class="eyebrow">An early-stage startup initiative</span>
+            <h1 id="page-title">Agriculture, <span>connected.</span></h1>
+            <p>Panivedhika is a Telugu-first digital agriculture platform concept designed to bring farmers, agricultural workers, service providers and rural communities closer to useful services and information.</p>
+            <span class="status">Currently in the early development stage</span>
+            <div class="actions">
+              <a class="button primary" href="#platform">Explore the vision</a>
+              <a class="button" href="#journey">See our journey</a>
+            </div>
+          </div>
+          <div class="hero-mark">
+            <img src="images/panivedhika.png" alt="Panivedhika logo" />
+          </div>
+        </section>
+
+        <aside class="notice">
+          Panivedhika is an early-stage initiative. The services, partnerships, business models and roadmap described here are planned concepts, not claims that these services are currently live.
+        </aside>
+
+        <section class="section" id="about">
+          <div class="two-col">
+            <div>
+              <span class="section-kicker">01 / Vision and Mission</span>
+              <h2>One platform for a more connected rural ecosystem.</h2>
+            </div>
+            <div class="section-intro">
+              <h3>Vision</h3>
+              <p>To build a digitally empowered agricultural ecosystem where farmers and rural workers can discover opportunities, access services and obtain useful information through technology.</p>
+              <h3>Mission</h3>
+              <p>Connect farmers with available agricultural workers; help rural workers discover suitable employment; make crop listings and buyer connections easier to access; improve access to soil-testing services and digital reports; provide useful agricultural information and learning support; apply AI and digital tools to practical agricultural challenges; and make digital services accessible to rural communities, including people with limited digital literacy.</p>
+            </div>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <h3>The challenge</h3>
+              <p>Farmers may have difficulty finding available labour when needed, reaching crop buyers, arranging soil testing and accessing useful agricultural information. Workers can struggle to discover suitable employment, while some rural users face barriers to digital services.</p>
+            </article>
+            <article class="card">
+              <h3>The response</h3>
+              <p>Proposed worker discovery, crop listings, service coordination, agriculture learning and assisted digital access in one place.</p>
+            </article>
+            <article class="card">
+              <h3>The principle</h3>
+              <p>Plan for Telugu-first voice interaction and assisted registration, so services can be more approachable for local-language users and people with limited digital literacy.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="platform">
+          <span class="section-kicker">02 / Platform vision</span>
+          <h2>Useful tools for the <span class="accent">agriculture community.</span></h2>
+          <p class="section-intro">The overview outlines these as intended platform areas. They are part of the product vision and may evolve as the initiative develops.</p>
+          <div class="module-grid">
+            <article class="module"><span class="module-number">01</span><div><h3>Farmer and worker connection</h3><p>Farmers could post work type, number of workers, wages, location and date. Worker profiles could include skills, expected wages, location and availability to help both sides discover relevant matches. Intended work includes planting, gardening, digging, harvesting, machinery operation and other agricultural or local work such as plumbing, painting, electrical and construction-related services.</p></div></article>
+            <article class="module"><span class="module-number">02</span><div><h3>Crop selling and marketplace</h3><p>Proposed crop listings could include photographs, crop name, quantity, expected price, location and contact details, making produce visible to potential buyers and traders.</p></div></article>
+            <article class="module"><span class="module-number">03</span><div><h3>Soil testing services</h3><p>The planned workflow covers request registration, sample collection, laboratory analysis and delivery of a digital report. Timing depends on laboratory capacity and operational arrangements and must be confirmed before being advertised.</p></div></article>
+            <article class="module"><span class="module-number">04</span><div><h3>AI agriculture learning and doubt solver</h3><p>An intended information experience to help farmers explore crop-related questions, farming practices and agriculture topics in simple language. Image-based crop issue support may be explored in future development.</p></div></article>
+            <article class="module"><span class="module-number">05</span><div><h3>Agricultural information and schemes</h3><p>A planned information area for Minimum Support Price (MSP), crop insurance, fertilizers, agricultural guidance, horticulture, floriculture and relevant government schemes. Information should be reviewed against authoritative sources and kept up to date.</p></div></article>
+            <article class="module"><span class="module-number">06</span><div><h3>Voice-based assistance and helpline</h3><p>A proposed assisted-access option for people using basic mobile phones or needing help with digital services. A representative could record crop details, work requirements, worker skills, location or service requests, then help communicate relevant opportunities and updates.</p></div></article>
+          </div>
+        </section>
+
+        <section class="section" id="access">
+          <div class="two-col">
+            <div>
+              <span class="section-kicker">03 / Access and technology direction</span>
+              <h2>Designed around local needs.</h2>
+            </div>
+            <div class="section-intro">
+              <p>The planned direction combines a digital platform with AI-assisted services and voice-first interaction. Telugu is the primary language, with English, Hindi and Kannada as intended additional languages. These are technical plans, not a claim of currently deployed capabilities.</p>
+              <div class="chips" aria-label="Planned product directions">
+                <span class="chip">Telugu-first experience</span>
+                <span class="chip">English · Hindi · Kannada</span>
+                <span class="chip">Voice access</span>
+                <span class="chip">Speech-to-text</span>
+                <span class="chip">AI-assisted learning</span>
+                <span class="chip">Data-assisted matching</span>
+              </div>
+            </div>
+          </div>
+          <article class="card flow-card">
+            <h3>Proposed voice interaction flow</h3>
+            <p>A farmer speaks in Telugu; speech is converted to text; AI interprets the request and extracts details; the information is validated or clarified; the appropriate platform workflow processes it; then the farmer receives confirmation in Telugu through text and, where supported, voice output.</p>
+          </article>
+        </section>
+
+        <section class="section" id="community">
+          <span class="section-kicker">04 / People and impact</span>
+          <h2>Built for the wider rural community.</h2>
+          <div class="cards">
+            <article class="card"><h3>Farmers and landowners</h3><p>Potential access to agricultural labour, services, crop-market connections, soil testing and useful information.</p></article>
+            <article class="card"><h3>Agricultural and daily-wage workers</h3><p>A proposed way to discover suitable local and seasonal employment opportunities.</p></article>
+            <article class="card"><h3>Skilled workers</h3><p>Potentially include plumbers, electricians, painters and machinery operators alongside agricultural workers.</p></article>
+            <article class="card"><h3>Produce buyers and traders</h3><p>Potential connections to farmers and produce listed through the proposed marketplace.</p></article>
+            <article class="card"><h3>Service providers and testing facilities</h3><p>Potential ways to connect agricultural services and soil-testing facilities with people who need them.</p></article>
+            <article class="card"><h3>Rural communities</h3><p>More accessible agricultural information, digital awareness and discovery of employment and service opportunities.</p></article>
+          </div>
+          <div class="impact-block">
+            <h3>Intended social impact</h3>
+            <ul class="impact-list">
+              <li>Improve access to employment opportunities for rural and agricultural workers.</li>
+              <li>Help farmers discover available labour and relevant services.</li>
+              <li>Make it easier for farmers to share crop listings with potential buyers.</li>
+              <li>Encourage digital adoption and technology awareness in rural communities.</li>
+              <li>Improve access to understandable agricultural information.</li>
+              <li>Connect practical agricultural needs with suitable digital tools.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="two-col">
+            <div>
+              <span class="section-kicker">05 / Sustainability</span>
+              <h2>Exploring a sustainable model.</h2>
+            </div>
+            <div class="section-intro">
+              <p>The overview identifies potential monetization pathways for exploration. Feasibility, pricing, compliance requirements and customer demand would need to be validated; no revenue stream or commercial partnership is represented as active.</p>
+              <ul>
+                <li>Potential premium subscriptions or listing plans for relevant service providers.</li>
+                <li>A transparent service or transaction fee for eligible marketplace transactions, where appropriate.</li>
+                <li>Possible partnerships with agricultural businesses and service providers.</li>
+                <li>Paid soil-testing coordination or testing services, subject to laboratory arrangements.</li>
+                <li>Institutional partnerships and rural-development programmes.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="team">
+          <span class="section-kicker">06 / Founding team</span>
+          <h2>People bringing the idea forward.</h2>
+          <div class="team-grid">
+              <article class="team-card"><strong>Mithesh Boppana</strong><span>Founder &amp; Technical Lead</span><p>Leads technical vision and product direction, including platform planning, development, architecture, technology integration and exploration of AI-enabled capabilities.</p></article>
+              <article class="team-card"><strong>Shyam Shree Venkatesh</strong><span>Co-Founder</span><p>Contributes to field-level activities, operational coordination, farmer engagement and understanding practical agricultural requirements.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="journey">
+          <span class="section-kicker">07 / Early journey</span>
+          <h2>Listening, learning and shaping the vision.</h2>
+          <p class="section-intro">These photographs document early discussions with agriculture officials and the people involved in the initiative.</p>
+          <div class="gallery">
+            <figure>
+              <img src="images/panivedhika-agriculture-officer-meeting.png" alt="Boppana Mithesh and Jangam Shyam Shree Venkatesh with Chandrasekhar Sir at an agriculture officer meeting." loading="lazy" />
+              <figcaption><strong>Initial meeting with an agriculture officer</strong><span>Participants: Boppana Mithesh, Jangam Shyam Shree Venkatesh and Chandrasekhar Sir.</span></figcaption>
+            </figure>
+            <figure>
+              <img src="images/panivedhika-state-agriculture-meeting.png" alt="Boppana Mithesh and Jangam Shyam Shree Venkatesh meeting with the State Head of Agriculture Officer and department representatives." loading="lazy" />
+              <figcaption><strong>Discussion with the State Head of Agriculture Officer</strong><span>Boppana Mithesh and Jangam Shyam Shree Venkatesh with the State Head and agriculture department representatives.</span></figcaption>
+            </figure>
+            <figure>
+              <img src="images/panivedhika-founder-poster.png" alt="Panivedhika promotional poster featuring founder Boppana Mithesh and the agriculture initiative." loading="lazy" />
+              <figcaption><strong>Panivedhika founder poster</strong><span>A startup visual shared by the founding team.</span></figcaption>
+            </figure>
+            <figure>
+              <img src="images/panivedhika-platform-poster.png" alt="Panivedhika platform overview poster illustrating proposed agriculture services and community features." loading="lazy" />
+              <figcaption><strong>Platform vision poster</strong><span>A visual overview of the proposed services and direction.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="roadmap">
+          <span class="section-kicker">08 / Development stage and roadmap</span>
+          <h2>A vision taking shape in stages.</h2>
+          <p class="section-intro">Panivedhika is at an early development and startup-building stage. The platform concept and major modules have been identified, website development has been undertaken using Base44, and technical planning has explored AI and voice-based interaction. Product validation, operational readiness, formal registration, partnerships and public launch should be described according to their actual status. The roadmap below reflects the proposed phases, not completed milestones or promised dates.</p>
+          <div class="roadmap">
+            <article class="phase"><strong>Phase 1 · Platform Development</strong><p>Refine the website and develop core workflows for farmer and worker registration, work matching and crop listings.</p></article>
+            <article class="phase"><strong>Phase 2 · AI and Voice Integration</strong><p>Explore Telugu-first AI assistance, speech recognition and multilingual interaction.</p></article>
+            <article class="phase"><strong>Phase 3 · Rural Validation</strong><p>Test workflows with farmers and workers, gather feedback and improve usability.</p></article>
+            <article class="phase"><strong>Phase 4 · Partnerships and Expansion</strong><p>Explore relationships with agricultural institutions, laboratories, buyers, service providers and relevant programmes.</p></article>
+            <article class="phase"><strong>Phase 5 · Scalable Ecosystem</strong><p>Expand services and geographical reach in line with adoption, operational capacity and validated demand.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="description">
+          <span class="section-kicker">09 / Official startup description</span>
+          <h2>Panivedhika — One Platform. Many Opportunities.</h2>
+          <p class="section-intro">Panivedhika (PV) is an agriculture-focused digital technology startup initiative designed to bridge the gap between farmers, agricultural workers, service providers and market opportunities. The platform aims to bring essential agricultural services into one digital ecosystem, including agricultural worker matching, crop selling, soil-testing coordination, agricultural information and AI-assisted farming support. With a focus on Telugu-first voice interaction, multilingual accessibility and practical digital solutions, Panivedhika aims to make agricultural services more inclusive and accessible, particularly for rural communities. Its vision is to help farmers discover workers, access services, connect with potential buyers and obtain agricultural information through a unified platform.</p>
+        </section>
+      </div>
     </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Panivedhika · Agriculture for Everyone</span>
+        <a class="back-link" href="/">Return to Mithesh Boppana's portfolio ↑</a>
+      </div>
+    </footer>
   </body>
 </html>
